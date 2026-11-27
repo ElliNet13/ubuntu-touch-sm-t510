@@ -29,7 +29,7 @@ unpack() { # dir dest images...
   local ap
   ap=$(ls "firmware/$dir"/ex/AP_*.tar.md5)
   local list=""
-  for i in "$@"; do list="$list $i.lz4"; done
+  for i in "$@"; do list="$list $i.img.lz4"; done
   tar -xf "$ap" -C "$dest" $list
   docker run --rm -u "$(id -u):$(id -g)" -v "$ROOT:/work" -w "/work/$dest" t510-build bash -ec '
     for f in *.lz4; do lz4 -dqf "$f" "${f%.lz4}" && rm "$f"; done
